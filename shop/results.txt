@@ -1,0 +1,18 @@
+PASS W01 index.php ignores stale model responses
+PASS W02 index.php resets after failure or cleared brand
+PASS W03 katalog.php ignores stale model responses
+PASS W04 katalog.php resets after failure or cleared brand
+PASS W05 catalog clears the hidden previous model
+PASS W06 adding a part preserves reserved characters and updates badge
+PASS W07 cart uses exact filename, delta and removal action
+PASS W08 catalog source retains an inclusive zero limit
+PASS W09 trimmed sample data counts and positive prices
+9/9 baseline checks passed
+DB01 source mismatches: 5
+{"brand":"Infiniti","model":"G37","part":"K-series turbo kit","expected":2500,"actual":2500,"source_category":"Nitro sistem","linked_category":"Turbo sistem"}
+{"brand":"Mazda","model":"RX-7 FD","part":"StopTech kočioni sistem","expected":2600,"actual":3500,"source_category":"Kočioni sistem","linked_category":"Kočioni sistem"}
+{"brand":"Mitsubishi","model":"Lancer Evo IX","part":"StopTech kočioni sistem","expected":3500,"actual":2600,"source_category":"Kočioni sistem","linked_category":"Kočioni sistem"}
+{"brand":"Nissan","model":"370Z","part":"StopTech kočioni sistem","expected":2600,"actual":3500,"source_category":"Kočioni sistem","linked_category":"Kočioni sistem"}
+{"brand":"Toyota","model":"Celica","part":"K-series turbo kit","expected":2500,"actual":2500,"source_category":"Turbo sistem","linked_category":"Nitro sistem"}
+DB01 FAIL | mismatch in the modeled source join
+DB01 candidate mismatches: 0

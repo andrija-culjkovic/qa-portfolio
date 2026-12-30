@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "Atelje · HTTP smoke checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765"
+    }
+  ],
+  "item": [
+    {
+      "name": "H01 • Serbian homepage",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"H01 • Serbian homepage\", function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/html\");",
+              "  pm.expect(pm.response.text()).to.include(\"Atelje Čuljković\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "H02 • Breakpoint CSS",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/css/style.css"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"H02 • Breakpoint CSS\", function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/css\");",
+              "  pm.expect(pm.response.text()).to.include(\"max-width:768px\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "H03 • Local demo behavior",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/js/script.js"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"H03 • Local demo behavior\", function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"javascript\");",
+              "  pm.expect(pm.response.text()).to.include(\"event.preventDefault()\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "H04 • Metadata only",
+      "request": {
+        "method": "HEAD",
+        "url": "{{baseUrl}}/index.html"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"H04 • Metadata only\", function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/html\");",
+              "  pm.expect(pm.response.text()).to.eql(\"\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "H05 • Missing page",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/not-an-atelier-page.html"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"H05 • Missing page\", function () {",
+              "  pm.expect(pm.response.code).to.eql(404);",
+              "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"text/html\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

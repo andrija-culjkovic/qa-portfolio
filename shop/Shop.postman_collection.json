@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "Aftermarket \u00b7 local catalogue",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "shopUrl",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Models for Nissan",
+      "request": {
+        "method": "GET",
+        "url": "{{shopUrl}}/ucitaj_modele.php?brend=Nissan"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Models for Nissan\", function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  pm.expect(pm.response.text()).to.include(\"370Z\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Models for Toyota",
+      "request": {
+        "method": "GET",
+        "url": "{{shopUrl}}/ucitaj_modele.php?brend=Toyota"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Models for Toyota\", function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  pm.expect(pm.response.text()).to.include(\"GT86\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zero maximum",
+      "request": {
+        "method": "GET",
+        "url": "{{shopUrl}}/katalog.php?cena=0"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Zero maximum\", function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  pm.expect(pm.response.text()).to.include(\"Nema proizvoda\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalogue without price limit",
+      "request": {
+        "method": "GET",
+        "url": "{{shopUrl}}/katalog.php?cena="
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Catalogue without price limit\", function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  pm.expect(pm.response.text()).to.include(\"btn-korpa\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

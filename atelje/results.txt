@@ -1,0 +1,21 @@
+v24.24.0
+Python 3.12.16
+PASS S01 Language, encoding and viewport
+PASS S02 Unique anchors and five main navigation destinations
+PASS S03 Labels reference all five fields
+PASS S04 Email type, required fields and live status
+PASS S05 Four gallery image tags, each with alt text
+PASS S06 Responsive threshold and reduced motion rule present
+PASS J01 Open changes label, expansion and menu class
+PASS J02 Selecting a destination closes the menu
+PASS J03 Escape restores keyboard focus
+PASS J04 Crossing to desktop clears mobile state
+PASS J05 Submit prevents navigation and explains demo mode
+11/11 passed
+Observation Q01 | single-column mobile CSS: true
+Observation Q02 | success status remains after simulated input, change and invalid: true
+PASS H01 • Serbian homepage
+PASS H02 • Breakpoint CSS
+PASS H03 • Local demo behavior
+PASS H04 • Metadata only
+PASS H05 • Missing page
